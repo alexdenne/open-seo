@@ -1,0 +1,166 @@
+{
+  "schema": "dstack-config-v1",
+  "project": "open-seo",
+  "archetype": "quiet-craftsperson",
+  "commercialPosture": "freemium",
+  "commercialHold": {
+    "active": true,
+    "requiresOwnerAllClear": true,
+    "blockedCapabilities": [
+      "live-hosted-saas-launch",
+      "live-autumn-or-stripe-billing",
+      "public-marketing-site-deploy",
+      "automated-loops-marketing-emails",
+      "upstream-prod-workflow-dispatch"
+    ],
+    "note": "Operate alexdenne/open-seo as a private self-hosted BYOK SEO workspace (Cloudflare Workers or Docker standalone) and upstream-clean MIT fork. Keep hosted multi-tenant SaaS launch, live Autumn or Stripe billing, public marketing deploys, and automated Loops marketing emails on HOLD until Alex grants an explicit Gate 2 commercial all-clear."
+  },
+  "repoWeight": "standard",
+  "baseBranch": "origin/main",
+  "commands": {
+    "lint": "corepack pnpm run lint",
+    "typecheck": "corepack pnpm run types:check",
+    "test": "corepack pnpm run test:ci",
+    "scopedTest": "corepack pnpm run test:standalone:gateway",
+    "build": "corepack pnpm run build"
+  },
+  "architecturePaths": [
+    "package.json",
+    "pnpm-lock.yaml",
+    "tsconfig*.json",
+    "wrangler*.json*",
+    "everyapp.config.ts",
+    "cloudflare.config.ts",
+    "vite*.config.ts",
+    "vite-plugin-*.ts",
+    "drizzle/**",
+    "src/db/**",
+    "src/server/auth/**",
+    "src/server/billing/**",
+    "src/server/mcp/**",
+    "deploy/**",
+    "plugins/**"
+  ],
+  "budget": {
+    "monthlySpendGateUsd": 10,
+    "projectSearchQueryCap": 1000,
+    "councilQueriesPerAgent": 2
+  },
+  "riskComfort": {
+    "legalPosture": "balanced",
+    "autonomousMerge": true,
+    "autonomousDeploy": false,
+    "diskFreeFloorGb": 10.0,
+    "swapCeilingGb": 25.0
+  },
+  "protectedPaths": [
+    "GIBRALTAR.md",
+    "PRINCIPLES.md",
+    "PROOF-CONTRACT.md",
+    "AGENTS.md",
+    ".claude/CLAUDE.md",
+    ".dstack/config.json",
+    "docs/maintainers/review-guidelines.md",
+    ".github/workflows/**",
+    "src/db/**",
+    "drizzle/**",
+    "src/server/auth/**",
+    "src/server/billing/**",
+    "src/middleware/**",
+    "src/server/lib/dataforseo/**",
+    "src/server/mcp/oauth-provider.ts",
+    "src/server/mcp/project-auth.ts",
+    "everyapp.config.ts",
+    "wrangler*.json*",
+    "plugins/**"
+  ],
+  "firewall": {
+    "forbiddenDiffPatterns": [
+      "lawin[s]ider\\.com",
+      "simple[d]ocs\\.com",
+      "rlegal[t]ech\\.com",
+      "jur[b]ench\\.com",
+      "open[b]lend\\.com",
+      "clause[b]ook",
+      "vok[s]er\\.io",
+      "GOOGLE_ADS_DEVELOPER_[T]OKEN",
+      "SERPER_API_[K]EY",
+      "DATAFORSEO_API_[K]EY\\s*=\\s*['\"]?[A-Za-z0-9+/=]{16,}",
+      "BETTER_AUTH_[S]ECRET\\s*=\\s*['\"]?(?!replace-with)[A-Za-z0-9._-]{20,}",
+      "CRAWLER_ACCESS_[S]ECRET\\s*=\\s*['\"]?(?!replace-with)[A-Za-z0-9._-]{20,}",
+      "LOOPS_API_[K]EY\\s*=\\s*['\"]?(?!replace-with)[A-Za-z0-9._-]{16,}",
+      "OPENROUTER_API_[K]EY\\s*=\\s*['\"]?sk-or-[A-Za-z0-9._-]{16,}",
+      "BEGIN\\s+(?:RSA|EC|OPENSSH|PGP)\\s+PRIV[A]TE\\s+KEY",
+      "sk_[l]ive_[A-Za-z0-9]{16,}",
+      "gh[p]_[A-Za-z0-9]{30,}",
+      "AIz[a]Sy[0-9A-Za-z_-]{30,}",
+      "/Users/alex[d]enne/",
+      "/Volumes/2TB [B]ox/"
+    ],
+    "forbiddenBuiltOutputPatterns": [
+      "lawin[s]ider\\.com",
+      "simple[d]ocs\\.com",
+      "rlegal[t]ech\\.com",
+      "jur[b]ench\\.com",
+      "open[b]lend\\.com",
+      "clause[b]ook",
+      "vok[s]er\\.io",
+      "GOOGLE_ADS_DEVELOPER_[T]OKEN",
+      "SERPER_API_[K]EY",
+      "BEGIN\\s+(?:RSA|EC|OPENSSH|PGP)\\s+PRIV[A]TE\\s+KEY",
+      "sk_[l]ive_[A-Za-z0-9]{16,}",
+      "/Users/alex[d]enne/",
+      "/Volumes/2TB [B]ox/"
+    ]
+  },
+  "secretSauce": {
+    "forbiddenPatterns": [
+      {
+        "code": "SECRET_SAUCE_SEARCH_PROVIDERS",
+        "pattern": "\\b(?:google\\s+ads\\s+apis?|keyword\\s+planner|serper(?:\\.dev)?|serp\\s+(?:scrap(?:e|ing)|harvest(?:ing)?|collection\\s+pipeline|overlap\\s+cluster(?:ing)?))\\b",
+        "flags": "i",
+        "label": "internal Google Ads API, Keyword Planner, Serper, or SERP collection pipeline disclosure"
+      },
+      {
+        "code": "SECRET_SAUCE_PIPELINE_CLEANING",
+        "pattern": "\\b(?:homonyms?|brand\\s+disambiguation|disambiguat(?:e|ed|es|ing|ion)|quarantin(?:e|ed|es|ing)|splic(?:e|ed|es|ing)|close[- ]variants?|bare[- ](?:word|term|brand)s?|floor\\s+lift|misspelling\\s+(?:magnet|traffic|noise)|typo\\s+noise|generic[- ]word\\s+cliffs?|small[- ]base\\s+volatility|pro[- ]forma\\s+backcast|keyword\\s+collisions?)\\b",
+        "flags": "i",
+        "label": "internal homonym, disambiguation, quarantine, splicing, or signal-cleaning forensics"
+      },
+      {
+        "code": "SECRET_SAUCE_INTERNAL_SIGNALS",
+        "pattern": "\\b(?:login\\s+demand|raw\\s+awareness|product[- ]interest\\s+signals?|active[- ]usage\\s+(?:signals?|volumes?|demand)|clean\\s+momentum)\\b",
+        "flags": "i",
+        "label": "internal demand normalization or signal-scoring label"
+      },
+      {
+        "code": "SECRET_SAUCE_INTERNAL_ACRONYMS",
+        "pattern": "\\b(?:EDV|EEV|EUV)\\b",
+        "flags": "u",
+        "label": "case-sensitive internal demand or visibility metric acronym"
+      }
+    ]
+  },
+  "personasFile": ".dstack/personas.json",
+  "requirePersonas": true,
+  "requireWorkPersona": true,
+  "requireOpusDesign": true,
+  "requireDesignJustification": true,
+  "requireRenderedHtmlProof": false,
+  "browserMatrix": {
+    "requiredOnVisualUi": true,
+    "minEngines": 2,
+    "requireMobileAndDesktop": true,
+    "requireTaskAssertions": true
+  },
+  "pragmaticCouncil": {
+    "enabledSpecialists": [
+      "market-problem",
+      "positioning-competitive",
+      "persona-jtbd",
+      "business-pricing",
+      "growth-launch",
+      "critic-arbiter"
+    ]
+  }
+}

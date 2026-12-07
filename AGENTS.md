@@ -67,3 +67,13 @@ Do not mine an entire session for papercuts or start a broad cleanup unless the 
 Reviewer context lives in `docs/maintainers/review-guidelines.md`: the hard invariants (tenant scoping, dual-dialect persistence, billing seams, SSRF handling) and the false-positive controls that keep reviewers from flagging intentional behavior. After a merge-ready or other code review verifies a finding, add to that file only when the finding exposes a recurring or high-risk repository invariant that existing context and automated checks do not capture. Do not promote one-off bugs or preferences into permanent review rules.
 
 Changes to `AGENTS.md`, `.claude/CLAUDE.md`, `.agents/skills/**`, `.github/**`, and `docs/maintainers/review-guidelines.md` alter the review control plane and must receive explicit maintainer review. CODEOWNERS requests that review; where repository settings allow, enable GitHub's requirement for code-owner approval.
+
+## dstack
+
+- Destination charter: `GIBRALTAR.md`
+- Evidence-backed personas, JTBD, and swarm profiles: `.dstack/personas.json`
+- Autonomy principles and 7 Human Approval Gates: `PRINCIPLES.md`
+- Verified proof contract: `PROOF-CONTRACT.md`
+- Domain glossary and design specs: `CONTEXT.md`, `docs/maintainers/specs/`
+- Project config and decision log: `.dstack/config.json`, `.dstack/decision-log.jsonl`
+- Issue tracker: `docs/agents/issue-tracker.md`
