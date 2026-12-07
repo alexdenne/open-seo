@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "dstack.personas.v1",
+  "project": "open-seo",
+  "updatedAt": "2026-12-07",
+  "personas": [
+    {
+      "id": "persona:self-host-operator",
+      "priority": "P1",
+      "name": "Self-Hosting Founder and Indie Operator",
+      "role": "buyer-and-user",
+      "evidenceStatus": "grounded",
+      "evidence": [
+        {
+          "kind": "research",
+          "source": "README.md; docs/SELF_HOSTING_CLOUDFLARE.md; docs/SELF_HOSTING_DOCKER.md",
+          "observedAt": "2026-11-30",
+          "summary": "Founders and site operators adopt self-hosted OpenSEO on Cloudflare Workers or Docker standalone (celld + RustFS) with a bring-your-own DataForSEO key to replace $129+/mo Semrush or Ahrefs subscriptions."
+        },
+        {
+          "kind": "research",
+          "source": "docs/maintainers/site-audit-pm-research.md",
+          "observedAt": "2026-06-09",
+          "summary": "PM research identifies indie founders on Vercel, Cloudflare, and Netlify as the core ICP who hit WAF bot-blocking false 403s on first audit and need honest block flagging plus owner allowlist fixes."
+        }
+      ],
+      "jtbds": [
+        {
+          "id": "byok-seo-workflow",
+          "statement": "When I run keyword research, rank tracking, backlink checks, and site audits for my own websites, I want a self-hosted pay-as-you-go workspace backed by my own DataForSEO key, so I make SEO decisions without $129+/mo subscriptions.",
+          "successSignal": "Operator runs OpenSEO on Cloudflare or Docker, creates a country-scoped project, completes keyword research and a site audit with predictable DataForSEO spend, and exports prioritized actions.",
+          "coreTasks": [
+            "Create a project with target domain and country, then verify keyword research and Prompt Explorer default to that country",
+            "Run keyword research for a seed term, filter results, save target keywords, and verify saved keywords survive reload",
+            "Run or inspect a site audit, review flagged issues or honest bot-block guidance, and export affected URLs cleanly"
+          ]
+        },
+        {
+          "id": "ai-visibility-monitoring",
+          "statement": "When I check whether AI answers mention my brand or name competitors for buyer queries, I want 28-day prompt tracking filtered by branded and non-branded prompts, so I spot citation gaps early.",
+          "successSignal": "Tracked prompts render 28-day trend charts, branded and non-branded filters narrow the table cleanly, and competitor tooltips list only brands named in the actual answers.",
+          "coreTasks": [
+            "Filter tracked AI visibility prompts by branded and non-branded tabs and open a clickable prompt row",
+            "Inspect the competitor tooltip on a tracked prompt and verify only brands named in the answer appear"
+          ]
+        }
+      ],
+      "swarmProfile": {
+        "perspective": "Cost-conscious technical founder running one to five properties who wants direct SEO numbers, predictable pay-as-you-go API spend, and zero SaaS bloat.",
+        "goals": [
+          "Deploy and maintain a private self-hosted instance in minutes on Cloudflare or Docker",
+          "See exact keyword, rank, audit, and AI visibility signals with transparent API costs",
+          "Keep credentials, GSC/GA4 tokens, and project data under personal control"
+        ],
+        "fearsAndObjections": [
+          "Surprise DataForSEO credit burn from silent retries or clickstream defaults",
+          "False audit alarms caused by WAF bot-blocking without honest diagnosis",
+          "Complex upgrades or database drift between SQLite and Postgres deployments"
+        ],
+        "decisionCriteria": [
+          "Works cleanly with BYOK DataForSEO and zero hosted subscription lock-in",
+          "Cost-heavy options such as clickstream refinement stay opt-in and clearly labeled",
+          "Core keyword, audit, and rank flows stay readable on desktop and mobile"
+        ],
+        "typicalDevices": [
+          "desktop-chrome",
+          "windows-edge",
+          "iphone-new",
+          "iphone-old",
+          "pixel-old"
+        ],
+        "vocabulary": [
+          "DataForSEO",
+          "BYOK",
+          "Cloudflare Access",
+          "celld",
+          "keyword difficulty",
+          "rank tracker",
+          "site audit",
+          "GSC",
+          "AI visibility"
+        ]
+      }
+    },
+    {
+      "id": "persona:ai-agent-builder",
+      "priority": "P2",
+      "name": "AI Coding and SEO Agent User",
+      "role": "user",
+      "evidenceStatus": "grounded",
+      "evidence": [
+        {
+          "kind": "research",
+          "source": "plugins/openseo/README.md; docs/maintainers/specs/0012-dynamic-reports.md; docs/maintainers/specs/0017-mcp-credential-scope.md",
+          "observedAt": "2026-11-30",
+          "summary": "Developers and marketers connect Claude Code, Codex, Cursor, and ChatGPT via OAuth 2.1 or scoped API keys to 30+ MCP tools and 12 synced skills to run live SEO workflows and save sandboxed HTML reports."
+        }
+      ],
+      "jtbds": [
+        {
+          "id": "agent-mcp-seo-execution",
+          "statement": "When I ask Claude Code, Codex, or Cursor to audit my site, research keywords, or pull GSC opportunities, I want organization-scoped MCP tools with cost estimates and structured output, so the agent acts on live data rather than guessing.",
+          "successSignal": "MCP client authenticates to one bound organization, runs project-scoped tools with matching text and structured payloads, and saves a sandboxed HTML report readable in the app.",
+          "coreTasks": [
+            "Authenticate an MCP client via OAuth or API key, call whoami and list_projects, and confirm organization isolation holds",
+            "Save a self-contained HTML report through save_report, open it in the app viewer, and confirm scripts stay sandbox-blocked"
+          ]
+        }
+      ],
+      "swarmProfile": {
+        "perspective": "Developer or technical marketer orchestrating SEO research, technical fixes, and executive reporting from an AI coding agent over MCP.",
+        "goals": [
+          "Connect Claude Code, Codex, or Cursor to OpenSEO MCP in one OAuth or key flow",
+          "Inspect estimated API cost before launching scheduled rank trackers or prompt runs",
+          "Generate self-contained printable HTML reports directly from workflow skills"
+        ],
+        "fearsAndObjections": [
+          "Cross-organization credential leakage when switching workspaces",
+          "Out-of-sync plugin skills or brittle MCP output schemas breaking tool calls",
+          "Opaque error messages that fail to tell the agent how to recover"
+        ],
+        "decisionCriteria": [
+          "Every MCP tool returns actionable instructions on validation or auth errors",
+          "Shipped Claude, Codex, and Cursor plugin skills stay byte-identical to canonical sources",
+          "Saved reports render cleanly in sandboxed viewers and print dialogs"
+        ],
+        "typicalDevices": [
+          "desktop-chrome",
+          "windows-edge",
+          "iphone-new"
+        ],
+        "vocabulary": [
+          "MCP",
+          "OAuth 2.1",
+          "Agent Skills",
+          "structuredContent",
+          "save_report",
+          "whoami",
+          "GSC",
+          "GA4"
+        ]
+      }
+    },
+    {
+      "id": "persona:seo-consultant-team",
+      "priority": "P3",
+      "name": "SEO Freelancer and Small Growth Team",
+      "role": "buyer-and-user",
+      "evidenceStatus": "grounded",
+      "evidence": [
+        {
+          "kind": "research",
+          "source": "docs/maintainers/specs/0011-multi-user-organizations.md; docs/maintainers/specs/0014-public-share-links.md; docs/maintainers/specs/0004-keyword-data-source-routing.md",
+          "observedAt": "2026-11-30",
+          "summary": "Small teams and freelancers manage multi-country client domains (including Google-Ads-only countries and city-level local SEO), invite teammates with non-billing admin roles, and share revocable noindex HTML reports."
+        }
+      ],
+      "jtbds": [
+        {
+          "id": "multi-project-client-reporting",
+          "statement": "When I track multiple client domains across countries and share audit or keyword findings with stakeholders, I want clear country disambiguation, non-billing teammate access, and clean printable or revocable reports, so clients review decisions without needing an account.",
+          "successSignal": "Team member distinguishes same-domain country projects in the project switcher, accesses shared projects without billing permissions, and exports or revokes a client report cleanly.",
+          "coreTasks": [
+            "Open the project switcher with same-domain projects in two countries and verify country labels tell them apart",
+            "Open a saved report, verify print-ready layout with zero overflow on desktop and mobile, and permanently delete an archived project cleanly"
+          ]
+        }
+      ],
+      "swarmProfile": {
+        "perspective": "Independent SEO consultant or small in-house growth lead managing several domains and delivering clear, defensible reports to non-technical stakeholders.",
+        "goals": [
+          "Keep multi-country and local-area client projects organized without mix-ups",
+          "Invite collaborators to project work without exposing organization billing controls",
+          "Deliver crisp printable or revocable HTML reports free of internal plumbing"
+        ],
+        "fearsAndObjections": [
+          "Accidentally querying or reporting the wrong country or client workspace",
+          "Leaking stale shared report links after revoking access or archiving a project",
+          "Missing local or non-Labs country volume data without clear empty-state labels"
+        ],
+        "decisionCriteria": [
+          "Project switcher and country pickers make active scope unmistakable",
+          "Google-Ads-only countries label missing difficulty and intent honestly",
+          "Revoked share links and archived projects fail closed with HTTP 404"
+        ],
+        "typicalDevices": [
+          "desktop-chrome",
+          "windows-edge",
+          "iphone-new",
+          "pixel-old"
+        ],
+        "vocabulary": [
+          "local volume",
+          "rank history",
+          "backlinks profile",
+          "share link",
+          "archived project",
+          "Google Maps",
+          "IndexNow"
+        ]
+      }
+    }
+  ],
+  "excludedPersonas": [
+    {
+      "id": "persona:enterprise-agency-suite-buyer",
+      "name": "Enterprise SEO Agency Demanding 300-Check Desktop Parity",
+      "reason": "Chasing 300-check Screaming Frog parity, multi-million-URL crawls, residential proxy evasion, or complex seat hierarchies breaks OpenSEO's lean Workers architecture and simple pay-as-you-go focus."
+    },
+    {
+      "id": "persona:blackhat-scraper-abuser",
+      "name": "Automated Credit Scraper and SSRF Prober",
+      "reason": "Outbound URLs must pass strict SSRF validation and billing must fail closed; serving automated abuse drains operator DataForSEO budgets and violates security invariants."
+    },
+    {
+      "id": "persona:unsolicited-saas-reseller",
+      "name": "Commercial Multi-Tenant SaaS Reseller on This Fork",
+      "reason": "This fork operates under an active Commercialization Hold for private self-hosted BYOK usage and upstream-clean engineering unless Alex explicitly redraws Gibraltar at Gate 2."
+    }
+  ]
+}

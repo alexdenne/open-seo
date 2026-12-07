@@ -50,3 +50,8 @@ dist/
 # Cloudflare Vite plugin 2.x's build output and local state
 .everyapp/
 .cloudflare/
+
+# dstack local proof receipts, decision log, and scratch state
+.dstack/proofs/
+.dstack/local/
+.dstack/decision-log.jsonl
